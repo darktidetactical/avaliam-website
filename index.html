@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVALIAM — Beautiful Beginnings, Beautifully Made</title>
+<meta name="description" content="Avaliam is a premium baby boutique: safety-tested, heirloom-quality clothing and essentials for sophisticated parents — sourced from authorized dealers, every children's product CPC-compliant.">
+<style>
+  :root{
+    --ivory:#faf6ef; --cream:#f4eee1; --parchment:#efe7d6;
+    --espresso:#2e2620; --charcoal:#3a332c; --taupe:#8a7c6c;
+    --gold:#b08d57; --gold-bright:#c9a86a; --gold-dim:#a08b6d;
+    --sage:#9aa88f; --blush:#d9c3b0;
+    --line:rgba(176,141,87,.30); --line-soft:rgba(176,141,87,.16);
+    --serif:"Playfair Display","Didot","Bodoni MT",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--espresso);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3,.wordmark{font-family:var(--serif);font-weight:500;letter-spacing:.03em}
+  .eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);text-align:center}
+  .section{padding:84px 0}
+  .section h2{font-size:2.05rem;text-align:center;margin:14px 0 10px;color:var(--espresso)}
+  .section .lede{text-align:center;color:var(--taupe);max-width:640px;margin:0 auto 44px;font-size:1.02rem}
+  .rule{width:64px;height:1px;background:var(--gold);margin:18px auto 0;opacity:.85}
+  .btn{display:inline-block;font-family:var(--sans);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 30px;border:1px solid var(--gold);cursor:pointer;transition:all .25s ease;text-align:center}
+  .btn-gold{background:var(--gold);color:#fffaf0;font-weight:600}
+  .btn-gold:hover{background:var(--gold-bright);border-color:var(--gold-bright)}
+  .btn-ghost{background:transparent;color:var(--gold)}
+  .btn-ghost:hover{background:rgba(176,141,87,.10)}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:100;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:16px}
+  .wordmark{font-size:1.5rem;letter-spacing:.32em;color:var(--espresso);white-space:nowrap}
+  .wordmark span{color:var(--gold)}
+  nav.main{display:flex;gap:28px;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+  nav.main a:hover{color:var(--gold)}
+  .header-cta{padding:10px 22px;font-size:.72rem}
+  @media(max-width:900px){nav.main{display:none}.wordmark{font-size:1.15rem}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;text-align:center;padding:96px 0 88px;background:
+    radial-gradient(ellipse 75% 55% at 50% 0%,rgba(201,168,106,.16),transparent 65%),
+    linear-gradient(180deg,#fbf8f1 0%,var(--ivory) 100%)}
+  .hero .monogram{width:76px;height:76px;margin:0 auto 24px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.45rem;color:var(--gold);letter-spacing:.06em;background:rgba(255,255,255,.5)}
+  .hero h1{font-size:clamp(2.3rem,6vw,4rem);color:var(--espresso);line-height:1.16;max-width:820px;margin:0 auto}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero .sub{color:var(--taupe);font-size:1.03rem;max-width:580px;margin:22px auto 36px}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .hero .start-cue{margin-top:30px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim)}
+  .hero .start-cue a{color:var(--gold);border-bottom:1px solid var(--line)}
+  .hero .start-cue a:hover{color:var(--gold-bright)}
+  .hero-art{max-width:860px;margin:52px auto 0;opacity:.9}
+
+  /* ---------- Trust row ---------- */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream)}
+  .trust-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 0;text-align:center}
+  .trust .t{flex:1 1 200px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+  .trust .t strong{display:block;color:var(--espresso);font-family:var(--serif);font-size:1rem;letter-spacing:.06em;text-transform:none;margin-bottom:3px}
+
+  /* ---------- Cards & grids ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .card{background:linear-gradient(180deg,#fffdf8,var(--cream));border:1px solid var(--line);padding:34px 26px 28px;position:relative;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px rgba(46,38,32,.08)}
+  .card .glyph{margin-bottom:16px;color:var(--gold)}
+  .card h3{font-size:1.26rem;margin-bottom:10px;color:var(--espresso)}
+  .card p{color:var(--taupe);font-size:.93rem;flex:1}
+  .card .btn{margin-top:22px;align-self:flex-start;padding:11px 22px;font-size:.72rem}
+  .ribbon{position:absolute;top:14px;right:-1px;background:var(--gold);color:#fffaf0;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 12px}
+  .price{font-family:var(--serif);font-size:1.05rem;color:var(--espresso);margin-top:14px}
+  .price small{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim)}
+  .stars{color:var(--gold);letter-spacing:.18em;font-size:.92rem;margin-top:6px}
+  .stars-note{display:block;font-family:var(--sans);letter-spacing:.02em;font-size:.78rem;color:var(--gold-dim);margin-top:2px}
+
+  /* ---------- Bestsellers ---------- */
+  .bestsellers{background:#fffdf8;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+
+  /* ---------- Sets ---------- */
+  .set-card{background:linear-gradient(180deg,var(--cream),var(--parchment));border:1px solid var(--line);padding:36px 28px 30px;position:relative;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
+  .set-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .set-card h3{font-size:1.35rem;margin-bottom:8px}
+  .set-card .set-sub{color:var(--taupe);font-size:.93rem;margin-bottom:16px}
+  .set-card ul{list-style:none;margin-bottom:8px}
+  .set-card li{color:var(--charcoal);font-size:.92rem;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .set-card li:last-child{border-bottom:none}
+  .set-card li::before{content:"—  ";color:var(--gold)}
+  .set-card .price{margin-top:auto;padding-top:16px}
+  .set-card .btn{margin-top:16px;align-self:flex-start;padding:11px 22px;font-size:.72rem}
+
+  /* ---------- Gifting ---------- */
+  .gifting{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .occasions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+  .occasion{border:1px solid var(--gold);color:var(--espresso);font-family:var(--serif);font-size:1rem;letter-spacing:.08em;padding:12px 26px;background:rgba(255,255,255,.55)}
+  .gift-promise{max-width:760px;margin:0 auto;text-align:center}
+  .gift-promise p{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.6;color:var(--espresso)}
+  .gift-promise .small{font-family:var(--sans);font-style:normal;font-size:.9rem;color:var(--taupe);margin-top:18px}
+
+  /* ---------- Reserve ---------- */
+  .reserve{background:#fffdf8;border-bottom:1px solid var(--line-soft)}
+  .reserve .card{background:linear-gradient(180deg,#fdfaf3,var(--cream))}
+  .reserve-badge{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:4px 10px;margin-bottom:14px;align-self:flex-start}
+  .disclosure{max-width:760px;margin:36px auto 0;text-align:center;color:var(--gold-dim);font-size:.82rem}
+
+  /* ---------- Story ---------- */
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  @media(max-width:820px){.story-grid{grid-template-columns:1fr}}
+  .story-grid h2{text-align:left}
+  .story-grid .rule{margin:18px 0 0}
+  .story-grid p{color:var(--taupe);margin-top:18px;font-size:.99rem}
+  .standard{border:1px solid var(--line);background:#fffdf8;padding:30px 28px}
+  .standard h3{color:var(--espresso);font-size:1.15rem;margin-bottom:14px;letter-spacing:.06em}
+  .standard li{list-style:none;color:var(--taupe);font-size:.94rem;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .standard li:last-child{border-bottom:none}
+  .standard li strong{color:var(--espresso);font-weight:600}
+
+  /* ---------- Journal ---------- */
+  .journal .card .status{display:inline-block;margin-top:16px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 12px;align-self:flex-start}
+  .journal .card .issue{font-family:var(--serif);font-size:1.05rem;color:var(--gold);letter-spacing:.1em;margin-bottom:12px}
+
+  /* ---------- Circle / signup ---------- */
+  .signup{background:linear-gradient(180deg,var(--ivory),var(--cream));border-top:1px solid var(--line);text-align:center}
+  .signup form{max-width:520px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .signup input[type=email]{flex:1 1 280px;background:#fffdf8;border:1px solid var(--line);color:var(--espresso);padding:14px 16px;font-size:.95rem;font-family:var(--sans)}
+  .signup input[type=email]::placeholder{color:var(--gold-dim)}
+  .signup .note{color:var(--gold-dim);font-size:.8rem;margin-top:16px}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--parchment);padding:56px 0 40px;text-align:center}
+  footer .wordmark{font-size:1.2rem}
+  footer p{color:var(--taupe);font-size:.85rem;max-width:700px;margin:14px auto 0}
+  footer .legal{color:var(--gold-dim);font-size:.76rem;margin-top:22px}
+  footer a{color:var(--gold)}
+
+  /* ---------- Sticky mini bar ---------- */
+  #miniBar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(46,38,32,.96);color:var(--cream);transform:translateY(110%);transition:transform .35s ease}
+  #miniBar.show{transform:translateY(0)}
+  #miniBar .in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  #miniBar .msg{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+  #miniBar .msg strong{color:var(--gold-bright);font-family:var(--serif);text-transform:none;letter-spacing:.04em;font-size:.95rem}
+  #miniBar .btn{padding:9px 20px;font-size:.7rem;flex-shrink:0}
+  #miniBar .close{background:none;border:none;color:var(--cream);font-size:1.1rem;cursor:pointer;padding:4px 8px;line-height:1}
+  #toTop{position:fixed;right:18px;bottom:74px;z-index:89;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--ivory);color:var(--gold);font-size:1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease;box-shadow:0 6px 18px rgba(46,38,32,.12)}
+  #toTop.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap header-in">
+    <a class="wordmark" href="#top">AVA<span>LIAM</span></a>
+    <nav class="main">
+      <a href="#collection">Collection</a>
+      <a href="#bestsellers">Bestsellers</a>
+      <a href="#gifts">Gifts</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#story">Our Story</a>
+      <a href="#join">The Circle</a>
+    </nav>
+    <a class="btn btn-gold header-cta" href="#collection">Shop</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="monogram">A</div>
+    <h1>Beautiful beginnings, <em>beautifully made.</em></h1>
+    <p class="sub">Heirloom-quality clothing and safety-tested essentials for your baby's first years — chosen with a parent's care, sourced only from authorized makers, and held to one standard: good enough for our own children, or it isn't here.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#collection">Shop the Collection</a>
+      <a class="btn btn-ghost" href="#gifts">Shop Baby Shower Gifts</a>
+    </div>
+    <p class="start-cue">New parent? <a href="#sets">Start here — the curated sets</a></p>
+    <svg class="hero-art" viewBox="0 0 860 90" fill="none" aria-hidden="true">
+      <path d="M10 60 C 160 20, 300 84, 430 52 C 560 20, 700 84, 850 44" stroke="#b08d57" stroke-width="1.2" opacity="0.55"/>
+      <path d="M10 74 C 180 40, 320 92, 430 64 C 540 36, 690 92, 850 58" stroke="#c9a86a" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="430" cy="52" r="3.2" fill="#b08d57"/>
+      <path d="M418 30 q12 -12 24 0 q-12 10 -24 0Z" fill="none" stroke="#b08d57" stroke-width="1"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<div class="trust">
+  <div class="wrap trust-in">
+    <div class="t"><strong>CPC Safety-Tested</strong>Children's products, certified</div>
+    <div class="t"><strong>Non-Toxic Materials</strong>Gentle on newborn skin</div>
+    <div class="t"><strong>Authorized Sourcing</strong>Genuine, from the makers</div>
+    <div class="t"><strong>Gift-Ready Packaging</strong>Beautiful, prices never shown</div>
+  </div>
+</div>
+
+<!-- ================= SHOP THE COLLECTION ================= -->
+<section class="section" id="collection">
+  <div class="wrap">
+    <p class="eyebrow">Shop the Collection</p>
+    <h2>The Collection, on Amazon</h2>
+    <div class="rule"></div>
+    <p class="lede">Our boutique, fulfilled through our Amazon store — secure checkout, dependable delivery, and every children's product held to CPC safety standards before it earns a place here.</p>
+    <div class="grid">
+      <div class="card">
+        <svg class="glyph" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M12 5 q5 -3 10 0 l4 9 -5 2 v13 H13 V16 l-5 -2 Z" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Layette &amp; Clothing</h3>
+        <p>Organic cotton and bamboo layette in soft, heirloom neutrals — footies, gowns, and first outfits made to be kept, photographed, and handed down.</p>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <div class="ribbon">Our Specialty</div>
+        <svg class="glyph" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="12" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 29 q9 -7 18 0" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Feeding — Silicone Essentials</h3>
+        <p>Food-grade silicone bibs, bowls, spoons, and sip cups — non-toxic, dishwasher-easy, and designed to make first foods a calmer, cleaner ritual.</p>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <svg class="glyph" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M7 20 a10 8 0 0 1 20 0 v3 H7 Z" stroke="currentColor" stroke-width="1.4"/><path d="M12 12 q1 -3 3 -4 M20 12 q1 -3 3 -4" stroke="currentColor" stroke-width="1.2"/></svg>
+        <h3>Bath &amp; Body Care</h3>
+        <p>Hooded towels, gentle washcloths, and fragrance-light care for delicate skin — bath time, elevated to a small ceremony.</p>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <svg class="glyph" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M6 22 q11 -12 22 0 q-11 8 -22 0Z" stroke="currentColor" stroke-width="1.4"/><path d="M10 25 q7 5 14 0" stroke="currentColor" stroke-width="1.2"/></svg>
+        <h3>Sleep &amp; Swaddles</h3>
+        <p>Breathable muslin swaddles and convertible sleep sacks that follow safe-sleep guidance — soft structure for longer, safer rest.</p>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <svg class="glyph" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M8 28 V14 l9 -8 9 8 v14" stroke="currentColor" stroke-width="1.4"/><path d="M14 28 v-7 h6 v7" stroke="currentColor" stroke-width="1.2"/></svg>
+        <h3>Nursery Essentials</h3>
+        <p>The quiet backbone of a beautiful nursery — crib sheets, changing essentials, and storage in fabrics and finishes that belong in a grown-up home.</p>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <svg class="glyph" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="8" y="11" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M13 11 a4 4 0 0 1 8 0" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Diapering &amp; On-the-Go</h3>
+        <p>Considered diaper bags, portable changing essentials, and travel-ready care — so leaving the house never means lowering the standard.</p>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BESTSELLERS ================= -->
+<section class="section bestsellers" id="bestsellers">
+  <div class="wrap">
+    <p class="eyebrow">Loved First, Bought Most</p>
+    <h2>Bestsellers</h2>
+    <div class="rule"></div>
+    <p class="lede">The pieces sophisticated parents reach for first — and gift most. Each one earns its place on quality, materials, and safety testing, not on noise.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ribbon">Most Gifted</div>
+        <h3>Organic Cotton Layette Set</h3>
+        <p>A coordinated first wardrobe in GOTS-certified organic cotton — footie, gown, hat, and blanket in calm, heirloom neutrals.</p>
+        <div class="price"><small>From</small> $48</div>
+        <div class="stars">★★★★★<span class="stars-note">A shower-gift favorite</span></div>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <h3>Silicone Feeding Set</h3>
+        <p>Food-grade silicone bib, suction bowl, first spoons, and sip cup — the complete, non-toxic start to first foods.</p>
+        <div class="price"><small>From</small> $36</div>
+        <div class="stars">★★★★★<span class="stars-note">Parents call it the calm-mealtime set</span></div>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <h3>Muslin Swaddle Set</h3>
+        <p>Breathable bamboo-muslin swaddles that soften with every wash — for swaddling, shading, and a hundred quiet uses.</p>
+        <div class="price"><small>From</small> $32</div>
+        <div class="stars">★★★★★<span class="stars-note">Bought in multiples, kept for years</span></div>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <h3>Hooded Towel Set</h3>
+        <p>Plush, absorbent hooded towels with matching washcloths — gentle on newborn skin, beautiful enough for the linen closet.</p>
+        <div class="price"><small>From</small> $29</div>
+        <div class="stars">★★★★★<span class="stars-note">A welcome-home staple</span></div>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <h3>Convertible Sleep Sack</h3>
+        <p>A wearable blanket that grows from swaddle to sack — designed around safe-sleep guidance, in breathable natural fibers.</p>
+        <div class="price"><small>From</small> $42</div>
+        <div class="stars">★★★★★<span class="stars-note">The registry essential</span></div>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+      <div class="card">
+        <h3>Premium Diaper Bag</h3>
+        <p>A structured, wipe-clean carry that reads as a fine handbag, not equipment — organized inside for bottles, changes, and calm.</p>
+        <div class="price"><small>From</small> $98</div>
+        <div class="stars">★★★★★<span class="stars-note">Chosen by parents who refuse to compromise</span></div>
+        <a class="btn btn-ghost" href="https://www.amazon.com/shops/avaliam">Shop on Amazon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURATED SETS ================= -->
+<section class="section" id="sets">
+  <div class="wrap">
+    <p class="eyebrow">Curated Sets</p>
+    <h2>Chosen Together, Ready to Give</h2>
+    <div class="rule"></div>
+    <p class="lede">New parents don't need more decisions — they need the right things, together. Each set is composed from our bestsellers, at one honest combined price.</p>
+    <div class="grid-3">
+      <div class="set-card">
+        <h3>The Welcome Home Set</h3>
+        <p class="set-sub">Everything for the first days home — nothing you don't need.</p>
+        <ul>
+          <li>Organic cotton layette set</li>
+          <li>Muslin swaddle set</li>
+          <li>Hooded towel set</li>
+          <li>Convertible sleep sack</li>
+        </ul>
+        <div class="price"><small>Complete set from</small> $151</div>
+        <a class="btn btn-gold" href="https://www.amazon.com/shops/avaliam">Shop the Set on Amazon</a>
+      </div>
+      <div class="set-card">
+        <div class="ribbon">The Shower Favorite</div>
+        <h3>The Baby Shower Edit</h3>
+        <p class="set-sub">The gift that arrives composed, beautiful, and unmistakably thoughtful.</p>
+        <ul>
+          <li>Organic cotton layette set</li>
+          <li>Muslin swaddle set</li>
+          <li>Hooded towel set</li>
+          <li>Silicone feeding set — for the months ahead</li>
+        </ul>
+        <div class="price"><small>Complete set from</small> $145</div>
+        <a class="btn btn-gold" href="https://www.amazon.com/shops/avaliam">Shop the Set on Amazon</a>
+      </div>
+      <div class="set-card">
+        <h3>The First-Year Essentials</h3>
+        <p class="set-sub">The full foundation — clothing, feeding, sleep, bath, and going out.</p>
+        <ul>
+          <li>Organic cotton layette set</li>
+          <li>Silicone feeding set</li>
+          <li>Convertible sleep sack</li>
+          <li>Hooded towel set</li>
+          <li>Premium diaper bag</li>
+        </ul>
+        <div class="price"><small>Complete set from</small> $253</div>
+        <a class="btn btn-gold" href="https://www.amazon.com/shops/avaliam">Shop the Set on Amazon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GIFTING ================= -->
+<section class="section gifting" id="gifts">
+  <div class="wrap">
+    <p class="eyebrow">Gifting</p>
+    <h2>For the Moments That Matter</h2>
+    <div class="rule"></div>
+    <p class="lede">Most Avaliam orders are gifts. We treat them that way — composed, considered, and ready to be received.</p>
+    <div class="occasions">
+      <span class="occasion">Baby Shower</span>
+      <span class="occasion">Welcome Home</span>
+      <span class="occasion">First Birthday</span>
+      <span class="occasion">Christening</span>
+    </div>
+    <div class="gift-promise">
+      <p>"The wrapping is beautiful. The message is yours.<br>The price is never shown."</p>
+      <p class="small">Every gift order ships in gift-ready packaging with your message included and no prices anywhere in the box — so what arrives feels like it came from you, not from a warehouse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NURSERY RESERVE ================= -->
+<section class="section reserve" id="reserve">
+  <div class="wrap">
+    <p class="eyebrow">The Nursery Reserve</p>
+    <h2>The Finest Names, Reserved</h2>
+    <div class="rule"></div>
+    <p class="lede">Some houses keep their collections off the marketplace. The Nursery Reserve presents those brands through our authorized partners — the same standard of safety and quality, one click away.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="reserve-badge">Nursery Reserve</span>
+        <h3>Kyte Baby</h3>
+        <p>Bamboo sleepwear and blankets loved for their softness and temperature-regulating calm — a modern heirloom staple.</p>
+        <a class="btn btn-ghost" href="#" data-partner="Kyte Baby">Visit Partner</a>
+      </div>
+      <div class="card">
+        <span class="reserve-badge">Nursery Reserve</span>
+        <h3>Copper Pearl</h3>
+        <p>Premium swaddles, quilts, and nursery textiles in refined prints — softness with a designer's eye.</p>
+        <a class="btn btn-ghost" href="#" data-partner="Copper Pearl">Visit Partner</a>
+      </div>
+      <div class="card">
+        <span class="reserve-badge">Nursery Reserve</span>
+        <h3>Lovevery</h3>
+        <p>Stage-based play essentials designed with child-development experts — beautiful objects with a purpose behind them.</p>
+        <a class="btn btn-ghost" href="#" data-partner="Lovevery">Visit Partner</a>
+      </div>
+      <div class="card">
+        <span class="reserve-badge">Nursery Reserve</span>
+        <h3>UPPAbaby</h3>
+        <p>Considered nursery and travel gear engineered to a standard parents feel in every fold, click, and glide.</p>
+        <a class="btn btn-ghost" href="#" data-partner="UPPAbaby">Visit Partner</a>
+      </div>
+    </div>
+    <p class="disclosure">Nursery Reserve purchases are completed on our partners' own websites. Avaliam may earn a commission on partner purchases made through these links, at no additional cost to you.</p>
+  </div>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section class="section" id="story">
+  <div class="wrap">
+    <div class="story-grid">
+      <div>
+        <p class="eyebrow" style="text-align:left">Our Story</p>
+        <h2>Named for Ava &amp; Liam</h2>
+        <div class="rule"></div>
+        <p>Avaliam is named for two children — Ava and Liam — and it began with their father's frustration: baby essentials were either beautiful or trustworthy, rarely both, and the loud, disposable end of the market asked parents to choose between style and safety.</p>
+        <p>So Avaliam holds a simpler standard, the one used at home: <strong style="color:var(--espresso)">if it isn't good enough for our children, it isn't sold here.</strong> Every product is sourced through authorized makers and distributors, every children's product is CPC safety-tested, and every fabric and material is chosen for a newborn's skin first and a photograph second.</p>
+        <p>The result is a small, deliberate boutique — fewer things, better made, honestly priced for what they are.</p>
+      </div>
+      <div class="standard">
+        <h3>The Avaliam Standard</h3>
+        <ul>
+          <li><strong>CPC safety testing</strong> — children's products carry a Children's Product Certificate from a CPSC-accepted laboratory.</li>
+          <li><strong>Materials first</strong> — organic cotton, bamboo, and food-grade silicone favored; GOTS and OEKO-TEX certified fabrics where applicable.</li>
+          <li><strong>Authorized sourcing only</strong> — genuine products from authorized makers; no gray-market imports, no counterfeits.</li>
+          <li><strong>Inspected before listed</strong> — seams, finishes, and fastenings checked against the standard our own children live with.</li>
+          <li><strong>Safe-sleep aligned</strong> — sleep products selected and described in line with AAP safe-sleep guidance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNAL ================= -->
+<section class="section journal" id="journal" style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">The Journal</p>
+    <h2>Notes for New Parents</h2>
+    <div class="rule"></div>
+    <p class="lede">Calm, practical guidance — what to buy, what to skip, and how to tell quality when you see it. The first notes are being prepared now.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="issue">№ 1</div>
+        <h3>The Layette Checklist</h3>
+        <p>Exactly what a newborn wardrobe needs — quantities, fabrics, and the pieces experienced parents quietly skip.</p>
+        <span class="status">Coming Soon</span>
+      </div>
+      <div class="card">
+        <div class="issue">№ 2</div>
+        <h3>Silicone Feeding, Explained</h3>
+        <p>Why food-grade silicone became the standard for first foods — safety, care, and what to look for on the label.</p>
+        <span class="status">Coming Soon</span>
+      </div>
+      <div class="card">
+        <div class="issue">№ 3</div>
+        <h3>Safe Sleep Basics</h3>
+        <p>The essentials of a safe sleep space, in plain language — and how swaddles and sleep sacks fit into it.</p>
+        <span class="status">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE CIRCLE / SIGNUP ================= -->
+<section class="section signup" id="join">
+  <div class="wrap">
+    <p class="eyebrow">The Avaliam Circle</p>
+    <h2>First Looks, Quietly Delivered</h2>
+    <div class="rule"></div>
+    <p class="lede">Join the Circle for new arrivals, restocks of the bestsellers, and a welcome offer on your first order — plus The Layette Checklist, free, when it publishes. One calm email, never noise.</p>
+    <form id="joinForm">
+      <input type="email" id="joinEmail" placeholder="Your email address" required aria-label="Email address">
+      <button class="btn btn-gold" type="submit">Join the Circle</button>
+    </form>
+    <p class="note">Joining opens your email app with a pre-filled message to our subscription address — just press send.</p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="wordmark">AVA<span>LIAM</span></div>
+    <p>Children's products offered by Avaliam meet applicable U.S. CPSC requirements, including CPC certification where required. Safe-sleep guidance on this site follows the recommendations of the American Academy of Pediatrics. Nothing on this site is medical advice; always follow your pediatrician's guidance for your child.</p>
+    <p>Nursery Reserve links are partner links and may earn Avaliam a commission at no additional cost to you. Amazon and all brand names are trademarks of their respective owners.</p>
+    <p>Questions: <a href="mailto:minayaulysses@gmail.com">minayaulysses@gmail.com</a></p>
+    <p class="legal">© 2026 Ulysses Minaya · Avaliam. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ================= STICKY MINI BAR ================= -->
+<div id="miniBar" role="complementary" aria-label="Quick shop">
+  <div class="in">
+    <span class="msg"><strong>Bestsellers from $29</strong> · CPC safety-tested, always</span>
+    <span style="display:flex;align-items:center;gap:8px">
+      <a class="btn btn-gold" href="#bestsellers">Shop</a>
+      <button class="close" id="miniClose" type="button" aria-label="Dismiss">×</button>
+    </span>
+  </div>
+</div>
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+  // The Avaliam Circle — mailto signup (no server; opens the visitor's email app)
+  document.getElementById('joinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('joinEmail').value.trim();
+    if(!email){ return; }
+    var subject = encodeURIComponent('Join The Avaliam Circle');
+    var body = encodeURIComponent('Please add ' + email + ' to The Avaliam Circle.');
+    window.location.href = 'mailto:subscribe@avaliam.com?subject=' + subject + '&body=' + body;
+  });
+
+  // Sticky mini bar — appears after the hero, dismissible for the session view
+  (function(){
+    var bar = document.getElementById('miniBar');
+    var dismissed = false;
+    document.getElementById('miniClose').addEventListener('click', function(){
+      dismissed = true; bar.classList.remove('show');
+    });
+    var toTop = document.getElementById('toTop');
+    toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY || window.pageYOffset;
+      if(!dismissed && y > 620){ bar.classList.add('show'); } else { bar.classList.remove('show'); }
+      if(y > 900){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    }, {passive:true});
+  })();
+</script>
+</body>
+</html>
